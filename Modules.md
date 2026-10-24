@@ -14,11 +14,11 @@ Each colored group only appears when it has something to show: no git segment ou
 
 | Module | Description |
 |--------|-------------|
-| **OS** | Icon of the operating system (40+ supported) |
-| **Username** | Shown for root (red) and in SSH sessions, hidden otherwise |
-| **Directory** | Last three path components, `…/` when truncated, a red lock when read-only, folder icons (see below) |
+| **OS** | Icon of the operating system (43 supported) |
+| **Username** | Shown for root (red background), in SSH sessions and when you are not the login user; hidden otherwise |
+| **Directory** | Up to three path components, counted from the repository root inside git, with `…/` when truncated; a red lock (nf-fa-lock) when read-only; folder icons (see below) |
 | **Git branch** | Branch name |
-| **Git status** | `!` modified, `+` staged, `?` untracked, `` deleted, `↑n` ahead, `↓n` behind, `↕↑a↓b` diverged |
+| **Git status** | `!` modified, `+` staged, `?` untracked, `` (nf-oct-trash) deleted, `↑n` ahead, `↓n` behind, `↕↑a↓b` diverged |
 
 Then, in the yellow segment, one entry per detected language or tool:
 
@@ -44,11 +44,11 @@ Then, in the yellow segment, one entry per detected language or tool:
 | **Elixir** | Elixir version |
 | **Julia** | Julia version |
 | **Terraform** | Terraform version |
-| **Docker context** | Current context, in folders with a Dockerfile or compose file, when it is not `default` |
+| **Docker context** | Current context (nf-linux-docker icon), in folders with a Dockerfile or compose file, when it is not `default` |
 
 | Module | Description |
 |--------|-------------|
-| **Hostname** | Always shown with a globe; an SSH icon precedes it in SSH sessions |
+| **Hostname** | Always shown, full name, after a globe (nf-cod-globe); an SSH icon (nf-md-ssh) precedes it in SSH sessions |
 | **Command duration** | Time taken by the last command when it ran over 2 seconds; a desktop notification after 10 minutes |
 
 ## Line 1, right
@@ -70,13 +70,15 @@ Multi-line input continues with a muted `❯❯`.
 
 These folders are replaced with icons in the path:
 
-| Folder | Icon |
-|--------|------|
-| `~` (home) | `` |
-| `Developer` | `󰲋` |
-| `Documents` | `󰈙` |
-| `Downloads` | `` |
-| `Music` | `` |
-| `Pictures` | `` |
+| Folder | Icon | Nerd Font name |
+|--------|------|----------------|
+| `~` (home) | `` | nf-fa-house |
+| `Developer` | `󰲋` | nf-md-application_brackets |
+| `Documents` | `󰈙` | nf-md-file_document |
+| `Downloads` | `` | nf-fa-download |
+| `Music` | `` | nf-fa-music |
+| `Pictures` | `` | nf-fa-picture_o |
+
+The icons only render in a browser that has a Nerd Font; the names let you find them in the [cheat sheet](https://www.nerdfonts.com/cheat-sheet).
 
 To add your own, see [Customization](Customization).

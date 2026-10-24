@@ -20,7 +20,7 @@ The theme is one file, `starship.toml`. The repository also holds the screenshot
 
 ## Local checks
 
-CI runs these on every pull request, with the same pinned versions: taplo 0.10.0 and Starship v1.27.0.
+CI runs these on every pull request with pinned versions: taplo 0.10.0 and Starship v1.27.0. Homebrew may install newer ones, which is fine unless a check disagrees with CI.
 
 ```bash
 brew install taplo starship lychee
@@ -67,7 +67,7 @@ The README images are generated, never captured by hand:
 sh scripts/screenshots.sh
 ```
 
-It writes `screenshots/starship-theme-brei0x-*.png` (117 columns, about 2230 px wide at 2x) from `starship.toml`: one `preview` sequence and one image per state (`home`, `git`, `languages`, `ssh`, `read-only`, `duration-error`, `vim`). Every state is rendered by `starship prompt` against temporary fixtures, so no real shell, repository or server is involved. The git state is a scratch repository one commit ahead with modified, staged and untracked files, the SSH state sets `SSH_CONNECTION`, and the hostname is rewritten to `hostname.net`.
+It writes `screenshots/starship-theme-brei0x-*.png` (117 columns, 2232 px wide at 2x) from `starship.toml`: one `preview` sequence and one image per state (`home`, `git`, `languages`, `ssh`, `read-only`, `duration-error`, `vim`). Every state is rendered by `starship prompt` against temporary fixtures, so no real shell, repository or server is involved. The git state is a scratch repository one commit ahead with modified, staged and untracked files, the SSH state sets `SSH_CONNECTION`, and the hostname is rewritten to `hostname.net`.
 
 `scripts/prompt-svg.py` turns the ANSI output into an SVG the way a terminal draws it, one cell per code point with the backgrounds sized on the powerline glyph box, and `resvg` rasterizes it with the installed font. `freeze` and the other screenshot tools lay text out proportionally, which misplaces the colored segments. Requirements on macOS:
 

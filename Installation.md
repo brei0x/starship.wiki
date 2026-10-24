@@ -21,6 +21,11 @@ curl -sS https://starship.rs/install.sh | sh
 ```bash
 eval "$(starship init zsh)"   # ~/.zshrc
 eval "$(starship init bash)"  # ~/.bashrc
+starship init fish | source   # ~/.config/fish/config.fish
+```
+
+```powershell
+Invoke-Expression (&starship init powershell)  # $PROFILE
 ```
 
 ## Method 1: direct download
@@ -29,10 +34,10 @@ eval "$(starship init bash)"  # ~/.bashrc
 curl -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/main/starship.toml
 ```
 
-To install a fixed version instead of `main`, use a [release](https://github.com/brei0x/starship/releases) tag:
+To pin a version instead of following `main`, replace `main` with a [release](https://github.com/brei0x/starship/releases) tag:
 
 ```bash
-curl -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/v1.1.1/starship.toml
+curl -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/v1.1.2/starship.toml
 ```
 
 ## Method 2: git clone
