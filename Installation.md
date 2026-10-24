@@ -2,50 +2,52 @@
 
 ## Requirements
 
-- [Starship](https://starship.rs/) installed and configured in your shell
-- A [Nerd Font](https://www.nerdfonts.com/) installed and set as your terminal font
-  - Recommended: FiraCode Nerd Font or JetBrainsMono Nerd Font
-- Supported shells: Bash, Zsh, Fish, PowerShell
+- [Starship](https://starship.rs/) installed and initialized in your shell (Bash, Zsh, Fish or PowerShell)
+- A [Nerd Font](https://www.nerdfonts.com/) set as your terminal font. The screenshots use JetBrainsMono Nerd Font; its `Mono` variant draws smaller icons.
 
-### Install Starship
+On macOS:
+
+```bash
+brew install starship
+brew install --cask font-jetbrains-mono-nerd-font
+```
+
+Elsewhere, install Starship with its script, then add the init line to your shell config:
 
 ```bash
 curl -sS https://starship.rs/install.sh | sh
 ```
 
-Then add the init line to your shell config:
-
 ```bash
-# ~/.zshrc or ~/.bashrc
-eval "$(starship init zsh)"   # Zsh
-eval "$(starship init bash)"  # Bash
+eval "$(starship init zsh)"   # ~/.zshrc
+eval "$(starship init bash)"  # ~/.bashrc
 ```
 
-## Method 1: Direct download
+## Method 1: direct download
 
 ```bash
-# Using curl
 curl -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/main/starship.toml
-
-# Or using wget
-wget -O ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/main/starship.toml
 ```
 
-## Method 2: Git clone
+To install a fixed version instead of `main`, use a [release](https://github.com/brei0x/starship/releases) tag:
 
 ```bash
-# Clone the repository
-git clone https://github.com/brei0x/starship.git
+curl -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/v1.1.1/starship.toml
+```
 
-# Copy the configuration file
+## Method 2: git clone
+
+```bash
+git clone https://github.com/brei0x/starship.git
 cp starship/starship.toml ~/.config/starship.toml
 ```
 
-## Verify installation
+## Check the installation
 
-Restart your terminal or source your shell config, then check that the prompt renders correctly. If icons appear as squares or question marks, make sure your terminal is configured to use a Nerd Font.
+Open a new terminal. If icons appear as squares or question marks, your terminal is not using a Nerd Font.
+
+To check that the file parses before switching to it:
 
 ```bash
-# Preview the config without applying it
 STARSHIP_CONFIG=./starship.toml starship print-config --default false
 ```

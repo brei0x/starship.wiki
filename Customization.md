@@ -1,72 +1,60 @@
 # Customization
 
-All customization is done by editing `~/.config/starship.toml`. See the [Starship documentation](https://starship.rs/config/) for the full list of available options.
+Edit your copy at `~/.config/starship.toml`. The [Starship documentation](https://starship.rs/config/) lists every option.
 
 ## Color palette
 
-Replace any hex values in `[palettes.brei0x]` to change the theme colors globally:
-
-```toml
-[palettes.brei0x]
-blue   = '#4668a6'
-green  = '#4E9A06'
-yellow = '#C4A000'
-red    = '#A63D40'
-gray   = '#3e4451'
-muted  = '#5c6370'
-white  = '#abb2bf'
-black  = '#282c34'
-```
-
-See [Color Palette](Color-Palette) for the full reference.
+Change any value in `[palettes.brei0x]` to recolor the theme. See [Color Palette](Color-Palette) for where each color is used.
 
 ## Directory substitutions
 
-Add folder icon substitutions under `[directory.substitutions]`:
+Add folder icons under `[directory.substitutions]`:
 
 ```toml
 [directory.substitutions]
-'Work'         = '󰠮 '
-'Desktop'      = '󰇄 '
-'Videos'       = '󰕧 '
-'Games'        = '󰊖 '
-'Dropbox'      = '󰇣 '
-'Google Drive' = '󰊶 '
+'Work' = '󰠮 '
+'Desktop' = '󰇄 '
+'Videos' = '󰕧 '
 ```
 
-## Show username always
+## Always show the username
 
-By default, the username is only shown for root users or SSH sessions. To always show it:
+The username only appears for root and over SSH. The file already carries the toggle: under `[username]`, uncomment
 
 ```toml
-[username]
 show_always = true
 ```
 
-## Show hostname always
+## Show the hostname only over SSH
 
-By default, the hostname is only shown over SSH. To always show it:
+The hostname is shown on every prompt. To keep it for remote sessions only, under `[hostname]`:
 
 ```toml
-[hostname]
-ssh_only = false
+ssh_only = true
 ```
 
-## Switch to 12-hour time format
+## Switch to a 12-hour clock
+
+Under `[time]`, uncomment the 12-hour line and remove the 24-hour one:
 
 ```toml
-[time]
-time_format = '%I:%M %p'  # e.g., 09:07 PM
+time_format = '%I:%M %p'  # 09:07 PM
+```
+
+## Hide the Docker context
+
+The Docker context appears in folders with a Dockerfile or compose file when the context is not `default`. To hide it:
+
+```toml
+[docker_context]
+disabled = true
 ```
 
 ## Disable a module
 
-Set `disabled = true` on any module you don't want:
+Set `disabled = true` on any module:
 
 ```toml
 [memory_usage]
-disabled = true
-
-[time]
 disabled = true
 ```

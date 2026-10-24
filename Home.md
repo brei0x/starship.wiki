@@ -1,44 +1,45 @@
-# Brei0x Starship Theme — Wiki
+# Brei0x Starship Theme
 
-A clean and professional Starship prompt theme inspired by Powerlevel10k, featuring a two-line layout with rich information and a custom color palette.
+A clean two-line [Starship](https://starship.rs/) prompt inspired by Powerlevel10k, with powerline segments and a muted custom palette.
 
-## Navigation
+![Preview](https://raw.githubusercontent.com/brei0x/starship/main/screenshots/starship-theme-brei0x-preview.png)
+
+## Pages
 
 | Page | Description |
 |------|-------------|
-| [Installation](Installation) | Installation methods and requirements |
-| [Modules](Modules) | All prompt modules and their descriptions |
-| [Color Palette](Color-Palette) | Theme color palette and hex values |
-| [Customization](Customization) | How to personalize the theme |
-| [Development](Development) | Validation, formatting, and contribution guide |
+| [Installation](Installation) | Requirements and installation methods |
+| [Modules](Modules) | Every prompt segment, in order, and the directory icons |
+| [Color Palette](Color-Palette) | Theme colors, hex values and where each one is used |
+| [Customization](Customization) | Built-in toggles and common changes |
+| [Development](Development) | Local checks, screenshots, releases and contributing |
 
-## Quick Start
+## Quick start
 
 ```bash
 curl -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/main/starship.toml
 ```
 
-Then restart your shell. See [Installation](Installation) for full details and requirements.
+Then restart your shell. See [Installation](Installation) for the requirements.
 
 ## Features
 
-- Two-line prompt with powerline-style segments
-- OS detection with icons for 40+ operating systems
-- Git integration with branch name and status
-- Multi-language support for 20+ programming languages and tools
-- System monitoring with memory usage percentage
-- SSH hostname display
-- Command duration tracking
-- Vim mode indicators (normal, replace, visual)
-- Read-only directory indicator
-- Smart path truncation with folder icon substitutions
+- Two-line prompt with powerline segments
+- OS icon for 40+ operating systems
+- Git branch and status (modified, staged, untracked, deleted, ahead, behind, diverged)
+- Versions of 20+ languages and tools, Terraform and the Docker context
+- Hostname on every prompt, with an SSH marker in remote sessions
+- Command duration, with a desktop notification after 10 minutes
+- Memory usage and time on the right
+- Prompt character that turns red after a failed command and flips in vim modes
+- Read-only lock and folder icons in the path
 - Custom `brei0x` color palette
 
-## Layout Overview
+## Layout
 
 ```
-[OS] [User] [Directory] [Git] [Languages] [Hostname] [Duration]       [Memory] [Time]
+[OS] [User] [Directory] [Git] [Languages, Terraform, Docker] [Hostname] [Duration] ---- [Memory] [Time]
 [Character]
 ```
 
-**Requirements**: A [Nerd Font](https://www.nerdfonts.com/) must be installed and configured in your terminal for icons to render correctly.
+A [Nerd Font](https://www.nerdfonts.com/) must be installed and set in your terminal for the icons to render.
