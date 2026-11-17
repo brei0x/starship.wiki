@@ -54,5 +54,5 @@ Open a new terminal. If icons appear as squares or question marks, your terminal
 To check that the file parses before switching to it:
 
 ```bash
-STARSHIP_CONFIG=./starship.toml starship print-config --default false
+STARSHIP_CONFIG=./starship.toml starship print-config > /dev/null
 ```

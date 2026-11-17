@@ -43,7 +43,7 @@ scoop install taplo starship lychee
 ```bash
 taplo check starship.toml
 taplo fmt --check starship.toml
-STARSHIP_CONFIG=./starship.toml starship print-config --default false
+STARSHIP_CONFIG=./starship.toml starship print-config > /dev/null
 lychee '**/*.md'
 ```
 
