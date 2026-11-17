@@ -17,7 +17,7 @@ A clean two-line [Starship](https://starship.rs/) prompt inspired by Powerlevel1
 ## Quick start
 
 ```bash
-curl -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/main/starship.toml
+curl -fsSL --create-dirs -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/main/starship.toml
 ```
 
 Then restart your shell. See [Installation](Installation) for the requirements.

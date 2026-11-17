@@ -31,13 +31,13 @@ Invoke-Expression (&starship init powershell)  # $PROFILE
 ## Method 1: direct download
 
 ```bash
-curl -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/main/starship.toml
+curl -fsSL --create-dirs -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/main/starship.toml
 ```
 
 To pin a version instead of following `main`, replace `main` with a [release](https://github.com/brei0x/starship/releases) tag:
 
 ```bash
-curl -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/v1.1.2/starship.toml
+curl -fsSL --create-dirs -o ~/.config/starship.toml https://raw.githubusercontent.com/brei0x/starship/v1.1.2/starship.toml
 ```
 
 ## Method 2: git clone
