@@ -82,9 +82,9 @@ The root user (uid 0) cannot be reproduced this way, so it is not captured. Time
 
 ## Releases
 
-Every push to `main` with a green CI is tagged and released by the `release.yml` workflow of `tekalib/.workflows`. The next version comes from the Conventional Commits since the last tag: `feat` gives a minor, `fix` and the other types a patch, `!` a major. Pull requests are squash-merged, so the pull request title is the commit that decides it.
+Every push to `main` with a green CI is tagged and released by the `release.yml` workflow of `tekalib/.workflows`. Pull requests are squash-merged, so the pull request title decides the version ([rules](https://github.com/tekalib/.workflows/blob/main/docs/REFERENCE.md#versioning)).
 
-Dependabot patch and minor bumps merge on their own through the `tekalib-automation` App, which needs `AUTOMATION_APP_KEY` as an Actions and a Dependabot secret.
+Dependabot patch and minor bumps merge on their own through the `brei0x-automation` App, whose key `AUTOMATION_APP_KEY` is a secret of the repository's `automation` environment, readable from `main` only.
 
 ## Contributing
 
