@@ -25,12 +25,12 @@ The username only appears for root and over SSH. The file already carries the to
 show_always = true
 ```
 
-## Show the hostname only over SSH
+## Show the hostname on every prompt
 
-The hostname is shown on every prompt. To keep it for remote sessions only, under `[hostname]`:
+The hostname only appears in SSH sessions. To show it locally too, under `[hostname]`:
 
 ```toml
-ssh_only = true
+ssh_only = false
 ```
 
 ## Switch to a 12-hour clock

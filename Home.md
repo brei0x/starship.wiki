@@ -28,7 +28,7 @@ Then restart your shell. See [Installation](Installation) for the requirements.
 - OS icon for 43 operating systems
 - Git branch and status (modified, staged, untracked, deleted, ahead, behind, diverged)
 - Versions of 19 languages, plus Terraform and the Docker context
-- Hostname on every prompt, with an SSH marker in remote sessions
+- Hostname in SSH sessions only, after a globe icon
 - Command duration, with a desktop notification after 10 minutes
 - Memory usage and time on the right
 - Prompt character that turns red after a failed command and flips in vim modes

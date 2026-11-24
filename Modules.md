@@ -48,7 +48,7 @@ Then, in the yellow segment, one entry per detected language or tool:
 
 | Module | Description |
 |--------|-------------|
-| **Hostname** | Always shown, full name, after a globe (nf-cod-globe); an SSH icon (nf-md-ssh) precedes it in SSH sessions |
+| **Hostname** | SSH sessions only, cut at the first dot (`trim_at = '.'`), after a globe (nf-cod-globe) |
 | **Command duration** | Time taken by the last command when it ran over 2 seconds; a desktop notification after 10 minutes |
 
 ## Line 1, right

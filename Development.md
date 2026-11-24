@@ -6,7 +6,7 @@ The theme is one file, `starship.toml`. The repository also holds the screenshot
 
 `format` sets the segment order. Segments are chained with powerline separators (``, ``) whose colors match the neighboring segments, and every color comes from the `brei0x` palette at the bottom of the file.
 
-- **Line 1, left**: OS, username, directory, git, languages with Terraform and Docker, hostname, duration
+- **Line 1, left**: OS, username, directory, git, languages with Terraform and Docker, hostname (SSH only), duration
 - **Line 1, right**: memory, time, after a `$fill` line
 - **Line 2**: the prompt character (success, error, vim modes)
 
@@ -49,6 +49,22 @@ lychee '**/*.md'
 
 `taplo fmt starship.toml` fixes the formatting.
 
+### Prompt tests
+
+`scripts/test-prompt.sh` checks the theme on the machine it runs on: no Starship config warning, the hostname and the username hidden locally and shown over SSH, the username shown for root (or an elevated Windows shell), the OS symbol, and the prompt drawn by every installed shell among bash, zsh, fish and PowerShell.
+
+```bash
+sh scripts/test-prompt.sh
+```
+
+CI runs it on `ubuntu-latest`, `macos-latest` and `windows-latest` (Git Bash), and again as root on Linux and macOS, with the same pinned Starship. Each run uploads the raw ANSI prompts as a `prompt-<OS>` artifact. Windows runners are elevated, and Starship renders an elevated token as root under the name `Administrator`, so the prompt shows a red `Administrator` there locally, as in any administrator terminal.
+
+To try Linux locally, run it in the screenshot server image (built by `scripts/screenshots.sh`):
+
+```bash
+docker run --rm -v "$PWD:/repo:ro" brei0x-starship-ssh-server su deploy -c 'cd /tmp && sh /repo/scripts/test-prompt.sh'
+```
+
 ### Workflow audit
 
 CI also audits `.github/` with [zizmor](https://docs.zizmor.sh/), which `tekalib/.workflows` requires to stay free of findings. With a token, the online audits (impostor commits, tag and SHA mismatches) run too:
@@ -67,18 +83,18 @@ The README images are generated, never captured by hand:
 sh scripts/screenshots.sh
 ```
 
-It writes `screenshots/starship-theme-brei0x-*.png` (117 columns, 2232 px wide at 2x) from `starship.toml`: one `preview` sequence and one image per state (`home`, `git`, `languages`, `ssh`, `read-only`, `duration-error`, `vim`). Every state is rendered by `starship prompt` against temporary fixtures, so no real shell, repository or server is involved. The git state is a scratch repository one commit ahead with modified, staged and untracked files, the SSH state sets `SSH_CONNECTION`, and the hostname is rewritten to `hostname.net`.
+It writes `screenshots/starship-theme-brei0x-*.png` (117 columns, 2232 px wide at 2x) from `starship.toml`: one `preview` sequence and one image per state (`home`, `git`, `languages`, `ssh`, `root`, `read-only`, `duration-error`, `vim`). The local states are rendered by `starship prompt` on this Mac against temporary fixtures; the git one is a scratch repository one commit ahead with modified, staged and untracked files. The `ssh` and `root` states come from a real SSH session to a throwaway Ubuntu 24.04 container named `web-01` (sshd, the pinned Linux Starship and this `starship.toml` mounted read-only), logged in as `deploy` and as `root`. Its clock is UTC, like most servers.
 
 `scripts/prompt-svg.py` turns the ANSI output into an SVG the way a terminal draws it, one cell per code point with the backgrounds sized on the powerline glyph box, and `resvg` rasterizes it with the installed font. `freeze` and the other screenshot tools lay text out proportionally, which misplaces the colored segments. Requirements on macOS:
 
 ```bash
-brew install starship resvg
+brew install starship resvg fish
 brew install --cask font-jetbrains-mono-nerd-font
 ```
 
 The font must be the plain `JetBrainsMono Nerd Font`, not the `Mono` variant whose icons are shrunk to one cell. Every glyph in `starship.toml` must exist in it, or resvg warns and falls back to a system font.
 
-The root user (uid 0) cannot be reproduced this way, so it is not captured. Time and memory change on every run, so a regeneration always produces a diff: regenerate only when the look changes.
+A running Docker engine (OrbStack or Docker Desktop) is needed for the server states; the image `brei0x-starship-ssh-server` is built on the first run and the container is removed on exit. Time and memory change on every run, so a regeneration always produces a diff: regenerate only when the look changes.
 
 ## Releases
 
