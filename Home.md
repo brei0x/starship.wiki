@@ -2,7 +2,7 @@
 
 A clean two-line [Starship](https://starship.rs/) prompt inspired by Powerlevel10k, with powerline segments and a muted custom palette.
 
-![Preview](https://raw.githubusercontent.com/brei0x/starship/main/screenshots/starship-theme-brei0x-preview.png)
+![Preview](https://raw.githubusercontent.com/brei0x/starship/main/docs/assets/starship-theme-brei0x-preview.png)
 
 ## Pages
 
